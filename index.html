@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTime Planner - Smart Timetable</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-book"></i> StudyTime Planner</h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <!-- Add Subject Form -->
+        <div class="add-subject">
+            <input type="text" id="subjectInput" placeholder="Enter subject name...">
+            <select id="difficultySelect">
+                <option value="1">Easy ⭐</option>
+                <option value="2">Medium ⭐⭐</option>
+                <option value="3">Hard ⭐⭐⭐</option>
+            </select>
+            <button onclick="addSubject()"><i class="fas fa-plus"></i> Add</button>
+        </div>
+
+        <!-- Subjects List -->
+        <div class="subjects-list" id="subjectsList">
+            <h3>Your Subjects</h3>
+            <div id="subjectsContainer"></div>
+        </div>
+
+        <!-- Daily Tracker -->
+        <div class="daily-tracker">
+            <h3><i class="fas fa-clock"></i> Today's Study Tracker</h3>
+            <div class="tracker-stats">
+                <div class="stat">
+                    <span id="totalTime">00:00</span>
+                    <small>Total Studied</small>
+                </div>
+                <div class="stat">
+                    <span id="goalTime">04:00</span>
+                    <small>Daily Goal</small>
+                </div>
+                <div class="stat progress">
+                    <span id="progress">0%</span>
+                    <small>Progress</small>
+                </div>
+            </div>
+            
+            <div class="current-session">
+                <button id="startBtn" onclick="startTimer()" class="start-btn">
+                    <i class="fas fa-play"></i> Start Study Session
+                
+                </button>
+                <div id="timerDisplay" class="timer hidden">25:00</div>
+                <div class="session-controls hidden" id="sessionControls">
+                    </button>
+                    <button onclick="pauseTimer()">⏸️ Pause</button>
+                    <button onclick="stopTimer()">⏹️ Stop</button>
+                    <select id="currentSubject"></select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto Timetable -->
+        <div class="timetable-section">
+            <button onclick="generateTimetable()" class="generate-btn">Generate Now🎯
+                </button>
+                <i class="fas fa-magic"></i> Generate Smart Timetable
+            </button>
+            <div id="timetableDisplay" class="timetable hidden"></div>
+        </div>
+
+        <!-- Progress Chart -->
+        <div class="chart-section">
+            <canvas id="progressChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
